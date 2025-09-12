@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/ovo/finance.dart';
 import 'package:flutter_application_1/ovo/inbox.dart';
+import 'package:flutter_application_1/ovo/navBAR.dart';
 import 'package:flutter_application_1/ovo/profile.dart';
 import 'package:flutter_application_1/ovo/scan.dart';
 
@@ -9,9 +10,7 @@ class OvoPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: Scaffold(
+    return Scaffold(
         backgroundColor: const Color.fromARGB(255, 183, 191, 249),
         body: ListView(
           children: <Widget>[
@@ -742,65 +741,7 @@ class OvoPage extends StatelessWidget {
             ),
           ],
         ),
-        bottomNavigationBar: BottomNavigationBar(
-          onTap: (index) {
-            if (index == 1) {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => Finances()),
-              );
-            } else if (index == 2) {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => Scan()),
-              );
-            } else if (index == 3) {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => Inbox()),
-              );
-            } else if (index == 4) {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => Profile()),
-              );
-            }
-          },
-          selectedItemColor: Colors.deepPurple, // Active tab label color
-          unselectedItemColor: Colors.grey,
-          type: BottomNavigationBarType.fixed,
-          items: const [
-            BottomNavigationBarItem(
-              icon: Icon(Icons.home,),
-              label: "Home",
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(
-                Icons.currency_bitcoin_rounded,
-              ),
-              label: "Finance",
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(
-                Icons.qr_code_2,
-              ),
-              label: "Scan",
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(
-                Icons.notifications,
-              ),
-              label: "Inbox",
-            ),
-            BottomNavigationBarItem(
-              icon: Icon(
-                Icons.person,
-              ),
-              label: "Profile",
-            ),
-          ],
-        ),
-      ),
+        bottomNavigationBar: NavBAR(0),
     );
   }
 }

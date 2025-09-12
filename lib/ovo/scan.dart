@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/ovo/navBAR.dart';
 
 class Scan extends StatelessWidget {
   const Scan({super.key});
@@ -8,6 +9,7 @@ class Scan extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(),
       body: Text("Ini scan qr"),
+      bottomNavigationBar: NavBAR(2),
     );
   }
 }

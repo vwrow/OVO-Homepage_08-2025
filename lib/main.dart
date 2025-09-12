@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/ovo/finance.dart';
+import 'package:flutter_application_1/ovo/inbox.dart';
 // import 'package:flutter_application_1/materi/DateNTime.dart';
 // import 'package:flutter_application_1/materi/TextField.dart';
 // import 'package:flutter_application_1/materi/alignment.dart';
@@ -7,6 +9,8 @@ import 'package:flutter/material.dart';
 // import 'package:flutter_application_1/materi/collumnWidget.dart';
 // import 'package:flutter_application_1/materi/listview.dart';
 import 'package:flutter_application_1/ovo/ovo.dart';
+import 'package:flutter_application_1/ovo/profile.dart';
+import 'package:flutter_application_1/ovo/scan.dart';
 // import 'package:flutter_application_1/materi/rowWidget.dart';
 // import 'package:flutter_application_1/materi/containerButton.dart';
 // import 'package:flutter_application_1/materi/cupertino.dart';
@@ -30,8 +34,18 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
+      initialRoute: "/",
+      routes: {"/": (context) => OvoPage(),
+      "/Finance": (context)=> Finances(),
+      "/Scan": (context)=> Scan(),
+      "/Inbox": (context)=> Inbox(),
+      "/Profile": (context) => Profile(),
+      },
+
+      theme: ThemeData(
+        primaryColor: Color.fromARGB(255, 90, 102, 187),
+      ),
       // C:/Users/keyza/AppData/Local/Microsoft/Windows/INetCache/IE/K5VWS2CR/3._Desain_-_Widget_Flutter[1].pdf
-      home: OvoPage(),
     );
   }
 }

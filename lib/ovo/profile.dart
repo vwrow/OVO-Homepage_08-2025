@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/ovo/navBAR.dart';
 
 class Profile extends StatelessWidget {
   const Profile({super.key});
@@ -8,6 +9,7 @@ class Profile extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(),
       body: Text("Ini profil"),
+      bottomNavigationBar: NavBAR(4),
     );
   }
 }
